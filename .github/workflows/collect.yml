@@ -3,8 +3,9 @@ name: Collect sources
 # Triggers ingest on the deployed service (see DEPLOY.md). A free Render service sleeps
 # when idle, so the first request wakes it up (~50-60 s). The job warms it up first.
 on:
-  schedule:
-    - cron: "17 * * * *" # hourly, off the top of the hour to dodge scheduler congestion
+  # Paused for now; uncomment to re-enable hourly collection.
+  # schedule:
+  #   - cron: "17 * * * *" # hourly, off the top of the hour to dodge scheduler congestion
   workflow_dispatch:
     inputs:
       force:
